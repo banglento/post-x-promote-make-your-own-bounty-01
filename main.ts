@@ -19,7 +19,13 @@ import { join } from 'node:path';
 const botDir = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const raw = readFileSync(join(botDir, 'POST.json'), 'utf8');
+let raw: string;
+try {
+  raw = readFileSync(join(botDir, 'POST.json'), 'utf8');
+} catch {
+  console.error(`POST.json could not be read from ${botDir}`);
+  process.exit(1);
+}
 
 let parsed: { url?: unknown };
 try {
